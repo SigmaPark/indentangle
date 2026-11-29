@@ -1,5 +1,6 @@
 #include "Test_Blocks.hpp"
 
+#include <cstdint>
 #include <numeric>
 
 #include "../idt_case.hpp"
@@ -80,6 +81,57 @@ static auto Length_sum_is_cells()->void{
 
 	H2U_ASSERT(cells == length_sum);
 }
+
+static auto Hashes(Lines const &lines)->std::vector<std::uint64_t>{
+	std::vector<idt::Block> const blocks = idt::Blocks( idt::Profile(lines) );
+	std::vector<std::uint64_t> out;
+
+	for(idt::Block const &b : blocks){
+		out.push_back(b.hash);
+	}
+
+	return out;
+}
+
+static auto Anchors(Lines const &lines)->std::vector<std::uint64_t>{
+	std::vector<idt::Block> const blocks = idt::Blocks( idt::Profile(lines) );
+	std::vector<std::uint64_t> out;
+
+	for(idt::Block const &b : blocks){
+		out.push_back(b.anchor);
+	}
+
+	return out;
+}
+
+static auto Hash_ignores_format()->void{
+	Lines const base{ "void f(){", "\tint x = g( 1, 2 );", "\tif(x){", "\t\th(x);", "\t}", "}" };
+
+	Lines const reformatted{
+		"void f(){", "\tint  x=g(1,2); // why", "", "\tif( x ){", "\t\th( x );", "\t}", "}"
+	};
+
+	H2U_ASSERT( Hashes(base) == Hashes(reformatted) );
+	H2U_ASSERT( Anchors(base) == Anchors(reformatted) );
+}
+
+static auto Hash_sees_content()->void{
+	Lines const base{ "void f(){", "\tg(\"a b\");", "}" };
+	Lines const changed{ "void f(){", "\tg(\"a  b\");", "}" };
+	Lines const deeper{ "void f(){", "\t\tg(\"a b\");", "}" };
+
+	H2U_ASSERT( Hashes(base) != Hashes(changed) );
+	H2U_ASSERT( Hashes(base).front() != Hashes(deeper).back() );
+}
+
+static auto Anchor_follows_headers()->void{
+	Lines const base{ "void f(){", "\tif(x){", "\t\tg();", "\t}", "}" };
+	Lines const renamed{ "void k(){", "\tif(x){", "\t\tg();", "\t}", "}" };
+
+	H2U_ASSERT( Hashes(base) == Hashes(renamed) );
+	H2U_ASSERT( Anchors(base)[0] != Anchors(renamed)[0] );
+	H2U_ASSERT( Anchors(base)[1] != Anchors(renamed)[1] );
+}
 //--//--//--//--//-$//--//--//--//--//-$//--//--//--//--//-$//--//--//--//--//-$//--//--//--//--//-$
 
 H2U_HOW2USE_TESTS(idtt::Test_, Blocks,){
@@ -89,5 +141,8 @@ H2U_HOW2USE_TESTS(idtt::Test_, Blocks,){
 	::Siblings,
 	::Block_at_file_head,
 	::No_code,
-	::Length_sum_is_cells
+	::Length_sum_is_cells,
+	::Hash_ignores_format,
+	::Hash_sees_content,
+	::Anchor_follows_headers
 };

@@ -1,5 +1,7 @@
 #include "indentangle/block.hpp"
 
+#include "hash.hpp"
+
 #include <algorithm>
 #include <cctype>
 #include <map>
@@ -11,11 +13,21 @@ namespace idt{
 		std::size_t first;
 		std::size_t ordinal;
 		std::size_t header;
+		std::uint64_t anchor;
 		std::string scope;
 	};
 
 	static auto is_name_char(char const c)->bool;
 	static auto Scope_name(std::string const &code)->std::optional<std::string>;
+
+	static auto Anchor_of(
+		std::vector<Line_info> const &infos, std::vector<Open_block> const &stack,
+		std::size_t const header
+	)->std::uint64_t;
+
+	static auto Content_hash(
+		std::vector<Line_info> const &infos, std::size_t const depth, Line_span const span
+	)->std::uint64_t;
 
 	static auto Scope_of(
 		std::vector<Line_info> const &infos, std::vector<Open_block> const &stack,
@@ -53,6 +65,32 @@ auto idt::Scope_name(std::string const &code)->std::optional<std::string>{
 	return named ? std::optional<std::string>( "n:" + body.substr(10) ) : std::nullopt;
 }
 
+auto idt::Anchor_of(
+	std::vector<Line_info> const &infos, std::vector<Open_block> const &stack,
+	std::size_t const header
+)->std::uint64_t{
+	std::uint64_t const outer = stack.empty() ? 0 : stack.back().anchor;
+	std::string const head = header == No_line ? std::string() : infos[header].code;
+
+	return Fnv1a().add(outer).add(stack.size() + 1).add(head).value();
+}
+
+auto idt::Content_hash(
+	std::vector<Line_info> const &infos, std::size_t const depth, Line_span const span
+)->std::uint64_t{
+	Fnv1a h;
+
+	h.add(depth);
+
+	for(std::size_t i = span.first; i <= span.last; ++i){
+		if(infos[i].kind == Line_kind::code){
+			h.add(infos[i].code);
+		}
+	}
+
+	return h.value();
+}
+
 auto idt::Scope_of(
 	std::vector<Line_info> const &infos, std::vector<Open_block> const &stack,
 	std::size_t const header
@@ -87,17 +125,19 @@ auto idt::Blocks(std::vector<Line_info> const &infos)->std::vector<Block>{
 
 	auto const  
 		close_f
-		= [&stack, &blocks](std::size_t const last, std::size_t const last_ordinal){
+		= [&infos, &stack, &blocks](std::size_t const last, std::size_t const last_ordinal){
 			Open_block const top = stack.back();
+			std::size_t const depth = stack.size();
+			Line_span const span{ top.first, last };
 
 			stack.pop_back();
 
-			Block block{
-				stack.size() + 1, last_ordinal - top.ordinal + 1, {}, top.header, top.scope
-			};
-
-			block.spans.push_back(Line_span{ top.first, last });
-			blocks.push_back(block);
+			blocks.push_back(
+				Block{
+					depth, last_ordinal - top.ordinal + 1, { span }, top.header,
+					Content_hash(infos, depth, span), top.anchor, top.scope
+				}
+			);
 		}
 	;
 
@@ -111,9 +151,10 @@ auto idt::Blocks(std::vector<Line_info> const &infos)->std::vector<Block>{
 		}
 
 		while(stack.size() < infos[i].depth){
+			std::uint64_t const anchor = Anchor_of(infos, stack, previous);
 			std::string const scope = Scope_of(infos, stack, previous);
 
-			stack.push_back(Open_block{ i, ordinal, previous, scope });
+			stack.push_back(Open_block{ i, ordinal, previous, anchor, scope });
 		}
 
 		previous = i;
@@ -156,6 +197,7 @@ auto idt::Aggregate(std::vector<Block> const &blocks)->std::vector<Block>{
 
 		into.length += block.length;
 		into.spans.insert(into.spans.end(), block.spans.cbegin(), block.spans.cend());
+		into.hash = Fnv1a().add(into.hash).add(block.hash).value();
 	}
 
 	return merged;

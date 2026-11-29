@@ -1,6 +1,7 @@
 #pragma once
 
 #include <cstddef>
+#include <cstdint>
 #include <string>
 #include <vector>
 
@@ -19,6 +20,8 @@ namespace idt{
 		std::size_t length;
 		std::vector<Line_span> spans;
 		std::size_t header;
+		std::uint64_t hash;
+		std::uint64_t anchor;
 		std::string scope;
 	};
 
