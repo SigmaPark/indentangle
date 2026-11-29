@@ -15,6 +15,8 @@ namespace idt{
 		std::optional<Line_span> range;
 		Params params;
 		std::optional<std::string> against;
+		bool json;
+		bool gate;
 	};
 
 	auto Parse_args(std::vector<std::string> const &args)->std::optional<Options>;

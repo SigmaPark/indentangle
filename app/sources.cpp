@@ -98,6 +98,10 @@ auto idt::Combination_error(Options const &opt)->std::string{
 		return "--against requires relative target paths";
 	}
 
+	if(opt.gate && !opt.against){
+		return "--gate requires --against";
+	}
+
 	if(!opt.range){
 		return std::string();
 	}

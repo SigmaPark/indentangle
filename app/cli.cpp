@@ -124,8 +124,10 @@ auto idt::Apply_option(
 )->bool{
 	std::string const &a = args[i];
 
-	if(a == "-r"){
-		o.recur = true;
+	if(a == "-r" || a == "--json" || a == "--gate"){
+		bool &flag = a == "-r" ? o.recur : a == "--json" ? o.json : o.gate;
+
+		flag = true;
 
 		return true;
 	}
@@ -167,7 +169,9 @@ auto idt::Apply_option(
 //--//--//--//--//-$//--//--//--//--//-$//--//--//--//--//-$//--//--//--//--//-$//--//--//--//--//-$
 
 auto idt::Parse_args(std::vector<std::string> const &args)->std::optional<Options>{
-	Options o{ {}, false, std::size_t(10), std::nullopt, Default_params(), std::nullopt };
+	Options o{
+		{}, false, std::size_t(10), std::nullopt, Default_params(), std::nullopt, false, false
+	};
 
 	for(std::size_t i = 0; i < args.size(); ++i){
 		bool const option = args[i].size() > 1 && args[i].front() == '-';
@@ -193,5 +197,5 @@ void idt::Print_usage(){
 	<< "usage:\n"
 	<< "  indentangle <file|directory>... [-r] [--top <N|all>] [--a0 <x>] [--p <x>]\n"
 	<< "  indentangle <file> -b <start>:<end>    (e.g. 3:50, 3:, :50)\n"
-	<< "  indentangle <file|directory>... --against <baseline-dir>\n";
+	<< "  indentangle <file|directory>... --against <baseline-dir> [--json] [--gate]\n";
 }

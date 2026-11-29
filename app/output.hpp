@@ -1,5 +1,6 @@
 #pragma once
 
+#include <array>
 #include <cstddef>
 #include <string>
 #include <vector>
@@ -14,6 +15,20 @@ namespace idt{
 		Touched const *touched;
 	};
 
+	struct Totals{
+		std::size_t cells;
+		double debt;
+	};
+
+	struct Tally{
+		Totals now;
+		Totals base;
+		std::array<std::size_t, 4> changes;
+	};
+
+	auto Tally_of(std::vector<File_result> const &results)->Tally;
+	auto Score_of(Totals const &t)->double;
+	auto Change_word(Change const change)->std::string;
 	auto Touched_entries(File_result const &r, std::size_t const file)->std::vector<Entry>;
 
 	auto Listing(

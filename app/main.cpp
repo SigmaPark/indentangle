@@ -4,6 +4,7 @@
 #include <vector>
 
 #include "cli.hpp"
+#include "json.hpp"
 #include "output.hpp"
 #include "run.hpp"
 #include "sources.hpp"
@@ -29,9 +30,13 @@ auto main(int const argc, char const * const *argv)->int{
 		return 2;
 	}
 
+	if(opt->gate){
+		std::cerr << "note: --gate is accepted but not enforced yet\n";
+	}
+
 	idt::Run const run = idt::Measure_files(*files, *opt);
 
-	idt::Print_quickfix(run.results, *opt);
+	opt->json ? idt::Print_json(run.results, *opt) : idt::Print_quickfix(run.results, *opt);
 
 	return run.failed ? 2 : 0;
 }

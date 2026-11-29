@@ -5,14 +5,7 @@
 #include <iostream>
 
 namespace idt{
-	struct Totals{
-		std::size_t cells;
-		double debt;
-	};
-
-	static auto Score_of(Totals const &t)->double;
 	static auto Shape(Scored_block const &b)->std::string;
-	static auto Change_word(Change const change)->std::string;
 	static auto Summary_values(Report const &r)->std::vector<std::string>;
 	static void Print_block(File_result const &r, Entry const &e, Options const &opt);
 	static void Print_file(File_result const &r);
@@ -103,17 +96,8 @@ void idt::Print_file(File_result const &r){
 }
 
 void idt::Print_total(std::vector<File_result> const &results, Options const &opt){
-	Totals now{ 0, 0.0 }, base{ 0, 0.0 };
-	std::size_t counts[4] = { 0, 0, 0, 0 };
-
-	for(File_result const &r : results){
-		now = Totals{ now.cells + r.now.cells, now.debt + r.now.debt };
-		base = r.base ? Totals{ base.cells + r.base->cells, base.debt + r.base->debt } : base;
-
-		for( Entry const &e : Touched_entries(r, 0) ){
-			++counts[static_cast<int>(e.touched->change)];
-		}
-	}
+	Tally const tally = Tally_of(results);
+	std::array<std::size_t, 4> const &counts = tally.changes;
 
 	auto const  
 		pair_f
@@ -124,9 +108,9 @@ void idt::Print_total(std::vector<File_result> const &results, Options const &op
 
 	std::cout
 	<< "[indentangle] " << results.size() << " file(s), score "
-	<< pair_f(  Fixed2( Score_of(base) ), Fixed2( Score_of(now) )  )
-	<< " debt " << pair_f( Fixed2(base.debt), Fixed2(now.debt) )
-	<< " cells " << pair_f( std::to_string(base.cells), std::to_string(now.cells) );
+	<< pair_f(  Fixed2( Score_of(tally.base) ), Fixed2( Score_of(tally.now) )  )
+	<< " debt " << pair_f( Fixed2(tally.base.debt), Fixed2(tally.now.debt) )
+	<< " cells " << pair_f( std::to_string(tally.base.cells), std::to_string(tally.now.cells) );
 
 	if(opt.against){
 		std::cout
@@ -138,6 +122,24 @@ void idt::Print_total(std::vector<File_result> const &results, Options const &op
 	std::cout << ", a0=" << Shortest(opt.params.a0) << " p=" << Shortest(opt.params.p) << "\n";
 }
 //--//--//--//--//-$//--//--//--//--//-$//--//--//--//--//-$//--//--//--//--//-$//--//--//--//--//-$
+
+auto idt::Tally_of(std::vector<File_result> const &results)->Tally{
+	Tally tally{  Totals{ 0, 0.0 }, Totals{ 0, 0.0 }, { 0, 0, 0, 0 }  };
+
+	for(File_result const &r : results){
+		tally.now = Totals{ tally.now.cells + r.now.cells, tally.now.debt + r.now.debt };
+
+		tally.base
+		= r.base ? Totals{ tally.base.cells + r.base->cells, tally.base.debt + r.base->debt }
+		: tally.base;
+
+		for( Entry const &e : Touched_entries(r, 0) ){
+			++tally.changes[static_cast<std::size_t>(e.touched->change)];
+		}
+	}
+
+	return tally;
+}
 
 auto idt::Touched_entries(File_result const &r, std::size_t const file)->std::vector<Entry>{
 	std::vector<Entry> entries;
