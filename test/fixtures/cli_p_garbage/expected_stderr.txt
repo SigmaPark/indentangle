@@ -1,0 +1,4 @@
+error: invalid --p value: 2x
+usage:
+  indentangle <file|directory>... [-r] [--top <N|all>] [--a0 <x>] [--p <x>]
+  indentangle <file> -b <start>:<end>    (e.g. 3:50, 3:, :50)
