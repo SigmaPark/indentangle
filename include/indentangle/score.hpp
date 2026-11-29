@@ -4,6 +4,7 @@
 #include <vector>
 
 #include "indentangle/block.hpp"
+#include "indentangle/census.hpp"
 #include "indentangle/profile.hpp"
 
 namespace idt{
@@ -25,6 +26,7 @@ namespace idt{
 		std::size_t cells;
 		double score;
 		double debt;
+		Census census;
 	};
 
 	auto Default_params()->Params;

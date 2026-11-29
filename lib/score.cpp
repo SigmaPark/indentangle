@@ -61,7 +61,7 @@ auto idt::Evaluate(
 	Line_span const range, Params const &params
 )->Report{
 	std::vector<std::size_t> const prefix = Code_prefix(infos);
-	Report report{ {}, 0, 100.0, 0.0 };
+	Report report{ {}, 0, 100.0, 0.0, Take_census(infos) };
 
 	for(Block const &block : blocks){
 		std::size_t const cells = Cells_in(prefix, block, range);
