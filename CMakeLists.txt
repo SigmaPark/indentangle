@@ -26,6 +26,7 @@ function(indentangle_strict_warnings target)
 endfunction()
 
 add_subdirectory(lib)
+add_subdirectory(app)
 
 option(BUILD_INDENTANGLE_TEST_PROJ "Build Indentangle's How2use-based test suite" OFF)
 
