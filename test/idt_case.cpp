@@ -1,6 +1,7 @@
 #include "idt_case.hpp"
 
 #include <algorithm>
+#include <cmath>
 #include <iterator>
 
 auto idtt::Kinds(idt::Lines const &lines)->std::vector<idt::Line_kind>{
@@ -63,4 +64,37 @@ auto idtt::Headers(idt::Lines const &lines)->std::vector<std::size_t>{
 	);
 
 	return out;
+}
+
+auto idtt::Near(double const x, double const y)->bool{ return std::fabs(x - y) < 0.005; }
+
+auto idtt::Run(idt::Lines const &lines)->idt::Report{
+	return idt::Measure(lines, idt::Whole_file(), idt::Default_params());
+}
+
+auto idtt::Same_values(idt::Report const &x, idt::Report const &y)->bool{
+	auto const  
+		same_block_f
+		= [](idt::Scored_block const &a, idt::Scored_block const &b)->bool{
+			return
+				a.block.depth == b.block.depth && a.block.length == b.block.length
+				&& a.cells == b.cells && a.area == b.area && a.debt == b.debt
+			;
+		}
+	;
+
+	return
+		x.cells == y.cells && x.debt == y.debt && x.score == y.score
+		&& x.blocks.size() == y.blocks.size()
+		&& std::equal(x.blocks.cbegin(), x.blocks.cend(), y.blocks.cbegin(), same_block_f)
+	;
+}
+
+auto idtt::Function_body(std::size_t const depth, std::size_t const length)->idt::Lines{
+	idt::Lines lines( length, std::string(depth, '\t') + "step();" );
+
+	lines.insert(lines.begin(), "void f(){");
+	lines.push_back("}");
+
+	return lines;
 }

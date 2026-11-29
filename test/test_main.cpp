@@ -2,15 +2,21 @@
 #include <cstddef>
 #include <initializer_list>
 
+#include "cases/Test_Block_Score.hpp"
 #include "cases/Test_Blocks.hpp"
+#include "cases/Test_Holes.hpp"
 #include "cases/Test_Profile.hpp"
+#include "cases/Test_Score.hpp"
 
 auto main(int const, char const * const *)->int{
 	std::initializer_list<bool(*)()> const  
 		tests
 		= {
 			idtt::Test_Profile::test,
-			idtt::Test_Blocks::test
+			idtt::Test_Blocks::test,
+			idtt::Test_Block_Score::test,
+			idtt::Test_Score::test,
+			idtt::Test_Holes::test
 		}
 	;
 
