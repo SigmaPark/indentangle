@@ -1,13 +1,82 @@
 #include "indentangle/block.hpp"
 
 #include <algorithm>
+#include <cctype>
+#include <map>
+#include <optional>
+#include <utility>
 
 namespace idt{
 	struct Open_block{
 		std::size_t first;
 		std::size_t ordinal;
 		std::size_t header;
+		std::string scope;
 	};
+
+	static auto is_name_char(char const c)->bool;
+	static auto Scope_name(std::string const &code)->std::optional<std::string>;
+
+	static auto Scope_of(
+		std::vector<Line_info> const &infos, std::vector<Open_block> const &stack,
+		std::size_t const header
+	)->std::string;
+}
+//--//--//--//--//-$//--//--//--//--//-$//--//--//--//--//-$//--//--//--//--//-$//--//--//--//--//-$
+
+auto idt::is_name_char(char const c)->bool{
+	return std::isalnum( static_cast<unsigned char>(c) ) != 0 || c == '_' || c == ':' || c == ' ';
+}
+
+auto idt::Scope_name(std::string const &code)->std::optional<std::string>{
+	if(code.empty() || code.back() != '{'){
+		return std::nullopt;
+	}
+
+	std::string const whole = code.substr(0, code.size() - 1);
+	std::string const body = whole.rfind("inline ", 0) == 0 ? whole.substr(7) : whole;
+
+	if(body == "extern\"C\"" || body == "extern\"C++\""){
+		return "e:" + body.substr(7, body.size() - 8);
+	}
+
+	if(body == "namespace"){
+		return std::string("n:");
+	}
+
+	bool const  
+		named
+		= body.rfind("namespace ", 0) == 0
+		&& std::all_of(body.cbegin() + 10, body.cend(), is_name_char)
+	;
+
+	return named ? std::optional<std::string>( "n:" + body.substr(10) ) : std::nullopt;
+}
+
+auto idt::Scope_of(
+	std::vector<Line_info> const &infos, std::vector<Open_block> const &stack,
+	std::size_t const header
+)->std::string{
+	if(header == No_line || infos[header].depth != stack.size()){
+		return std::string();
+	}
+
+	std::optional<std::string> const name = Scope_name(infos[header].code);
+
+	if(!name){
+		return std::string();
+	}
+
+	if(stack.empty()){
+		return *name;
+	}
+
+	std::string const &outer = stack.back().scope;
+
+	return
+		outer.empty() ? "#" + std::to_string(stack.back().first) + "/" + *name
+		: outer + "/" + *name
+	;
 }
 //--//--//--//--//-$//--//--//--//--//-$//--//--//--//--//-$//--//--//--//--//-$//--//--//--//--//-$
 
@@ -23,7 +92,9 @@ auto idt::Blocks(std::vector<Line_info> const &infos)->std::vector<Block>{
 
 			stack.pop_back();
 
-			Block block{ stack.size() + 1, last_ordinal - top.ordinal + 1, {}, top.header };
+			Block block{
+				stack.size() + 1, last_ordinal - top.ordinal + 1, {}, top.header, top.scope
+			};
 
 			block.spans.push_back(Line_span{ top.first, last });
 			blocks.push_back(block);
@@ -40,7 +111,9 @@ auto idt::Blocks(std::vector<Line_info> const &infos)->std::vector<Block>{
 		}
 
 		while(stack.size() < infos[i].depth){
-			stack.push_back(Open_block{ i, ordinal, previous });
+			std::string const scope = Scope_of(infos, stack, previous);
+
+			stack.push_back(Open_block{ i, ordinal, previous, scope });
 		}
 
 		previous = i;
@@ -63,4 +136,27 @@ auto idt::Blocks(std::vector<Line_info> const &infos)->std::vector<Block>{
 	);
 
 	return blocks;
+}
+
+auto idt::Aggregate(std::vector<Block> const &blocks)->std::vector<Block>{
+	std::vector<Block> merged;
+	std::map< std::pair<std::size_t, std::string>, std::size_t > slot;
+
+	for(Block const &block : blocks){
+		auto const found = slot.find({ block.depth, block.scope });
+
+		if(block.scope.empty() || found == slot.end()){
+			slot.emplace( std::make_pair(block.depth, block.scope), merged.size() );
+			merged.push_back(block);
+
+			continue;
+		}
+
+		Block &into = merged[found->second];
+
+		into.length += block.length;
+		into.spans.insert(into.spans.end(), block.spans.cbegin(), block.spans.cend());
+	}
+
+	return merged;
 }

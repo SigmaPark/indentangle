@@ -57,7 +57,12 @@ auto idt::Listing(
 }
 
 auto idt::Shape(Scored_block const &b)->std::string{
-	return std::to_string(b.block.depth) + "x" + std::to_string(b.block.length);
+	std::size_t const parts = b.block.spans.size();
+
+	return
+		std::to_string(b.block.depth) + "x" + std::to_string(b.block.length)
+		+ ( parts > 1 ? "(" + std::to_string(parts) + ")" : std::string() )
+	;
 }
 
 void idt::Print_block(File_result const &r, Scored_block const &b){

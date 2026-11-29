@@ -1,6 +1,7 @@
 #pragma once
 
 #include <cstddef>
+#include <string>
 #include <vector>
 
 #include "indentangle/profile.hpp"
@@ -18,7 +19,9 @@ namespace idt{
 		std::size_t length;
 		std::vector<Line_span> spans;
 		std::size_t header;
+		std::string scope;
 	};
 
 	auto Blocks(std::vector<Line_info> const &infos)->std::vector<Block>;
+	auto Aggregate(std::vector<Block> const &blocks)->std::vector<Block>;
 }

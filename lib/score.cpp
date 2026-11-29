@@ -84,5 +84,5 @@ auto idt::Evaluate(
 auto idt::Measure(Lines const &lines, Line_span const range, Params const &params)->Report{
 	std::vector<Line_info> const infos = Profile(lines);
 
-	return Evaluate( infos, Blocks(infos), range, params );
+	return Evaluate(  infos, Aggregate( Blocks(infos) ), range, params  );
 }

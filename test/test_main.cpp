@@ -2,6 +2,7 @@
 #include <cstddef>
 #include <initializer_list>
 
+#include "cases/Test_Aggregate.hpp"
 #include "cases/Test_Block_Score.hpp"
 #include "cases/Test_Blocks.hpp"
 #include "cases/Test_Census.hpp"
@@ -18,7 +19,8 @@ auto main(int const, char const * const *)->int{
 			idtt::Test_Block_Score::test,
 			idtt::Test_Score::test,
 			idtt::Test_Holes::test,
-			idtt::Test_Census::test
+			idtt::Test_Census::test,
+			idtt::Test_Aggregate::test
 		}
 	;
 
