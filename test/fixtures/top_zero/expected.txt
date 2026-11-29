@@ -1,0 +1,2 @@
+[indentangle] a.cpp score 99.14 debt 91.14 cells 106 blocks 5 lines 70 functions 3
+[indentangle] 1 file(s), score 99.14 debt 91.14 cells 106, a0=600 p=2

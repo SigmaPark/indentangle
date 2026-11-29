@@ -27,3 +27,35 @@ else()
 endif()
 
 add_test(NAME unit COMMAND indentangle_test)
+
+find_package(Python3 COMPONENTS Interpreter QUIET)
+
+file(
+	GLOB FIXTURES CONFIGURE_DEPENDS LIST_DIRECTORIES true
+	RELATIVE ${CMAKE_CURRENT_SOURCE_DIR}/fixtures
+	${CMAKE_CURRENT_SOURCE_DIR}/fixtures/*
+)
+
+foreach(case IN LISTS FIXTURES)
+	if(IS_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}/fixtures/${case})
+		add_test(
+			NAME fixture.${case}
+			COMMAND
+				${CMAKE_COMMAND}
+				-DBIN=$<TARGET_FILE:indentangle>
+				-DSRC=${CMAKE_CURRENT_SOURCE_DIR}/fixtures/${case}
+				-DDST=${CMAKE_CURRENT_BINARY_DIR}/fixtures/${case}
+				-DPYTHON=${Python3_EXECUTABLE}
+				-P ${CMAKE_CURRENT_SOURCE_DIR}/run_fixture.cmake
+		)
+	endif()
+endforeach()
+
+add_test(
+	NAME self
+	COMMAND
+		${CMAKE_COMMAND}
+		-DBIN=$<TARGET_FILE:indentangle>
+		-DROOT=${PROJECT_SOURCE_DIR}
+		-P ${CMAKE_CURRENT_SOURCE_DIR}/self_check.cmake
+)

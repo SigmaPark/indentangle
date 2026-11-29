@@ -1,0 +1,12 @@
+spec.cpp:887:1: [indentangle] 1x1200 a=1200 s=-300.00 debt=480000.00
+spec.cpp:284:1: [indentangle] 1x600 a=600 s=0.00 debt=60000.00
+spec.cpp:131:1: [indentangle] 2x150 a=300 s=75.00 debt=3750.00
+spec.cpp:131:1: [indentangle] 1x150 a=150 s=93.75 debt=937.50
+spec.cpp:78:1: [indentangle] 3x50 a=150 s=93.75 debt=312.50
+spec.cpp:78:1: [indentangle] 2x50 a=100 s=97.22 debt=138.89
+spec.cpp:35:1: [indentangle] 2x40 a=80 s=98.22 debt=71.11
+spec.cpp:78:1: [indentangle] 1x50 a=50 s=99.31 debt=34.72
+spec.cpp:35:1: [indentangle] 1x40 a=40 s=99.56 debt=17.78
+spec.cpp:2:1: [indentangle] 1x30 a=30 s=99.75 debt=7.50
+[indentangle] spec.cpp score -131.05 debt 545270.00 cells 2360 blocks 10 lines 2082 functions 6
+[indentangle] 1 file(s), score -131.05 debt 545270.00 cells 2360, a0=600 p=2

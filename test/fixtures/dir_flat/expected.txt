@@ -1,0 +1,6 @@
+src/a.cpp:2:1: [indentangle] 1x4 a=4 s=100.00 debt=0.02
+src/a.cpp:3:1: [indentangle] 2x2 a=4 s=100.00 debt=0.01
+src/b.hpp:2:1: [indentangle] 1x2 a=2 s=100.00 debt=0.00
+[indentangle] src/a.cpp score 100.00 debt 0.03 cells 6 blocks 2 lines 6 functions 1
+[indentangle] src/b.hpp score 100.00 debt 0.00 cells 2 blocks 1 lines 4 functions 0
+[indentangle] 2 file(s), score 100.00 debt 0.03 cells 8, a0=600 p=2

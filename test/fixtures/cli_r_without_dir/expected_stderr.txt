@@ -1,0 +1,1 @@
+error: -r requires a directory

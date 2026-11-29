@@ -1,0 +1,3 @@
+error: --top requires a value
+usage:
+  indentangle <file|directory>... [-r] [--top <N|all>]
