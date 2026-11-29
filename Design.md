@@ -81,7 +81,8 @@ sak 과 다르게 하는 곳과 이유는 이렇다.
 
 - `-b` 는 대상이 정확히 파일 하나일 때만 받는다(`error: -b requires exactly one file`). `--against` 와 함께 쓸 수 없다.
 - `-r` 은 대상 가운데 폴더가 하나도 없으면 `error: -r requires a directory`.
-- `--against` 의 폴더가 없으면 `error: --against requires a directory: …`.
+- `--against` 의 폴더가 없으면 `error: --against requires a directory: …`. 대상 경로가 절대 경로이면 `error: --against requires relative target paths`(기준선의 같은 상대 경로를 정할 수 없다).
+- `--gate` 를 `--against` 없이 주면 `error: --gate requires --against`. 주면 stderr 에 `note: --gate is accepted but not enforced yet` 을 찍고 판정은 하지 않는다(M5 몫).
 - 값을 받는 옵션에 값이 없으면 `error: --top requires a value` 꼴, 값이 틀리면 `error: invalid --top value: …` 꼴.
 
 ### 1.3 종료 코드 [결정 7]
@@ -158,7 +159,7 @@ sak 과 같은 원칙이다 — **파일 전체로 줄 정보와 블록을 세�
 | `total` | `files`, `cells`, `score`, `debt`, `base{cells, score, debt}`, `touched{count, grown, shrunk, new, same}` (`--against` 가 없으면 `base`·`touched` 가 null) |
 | `gate` | `enabled`(지금은 늘 false), `floor`(150), `failed[]`(비어 있음) |
 
-줄 번호는 모두 1 기준이다. 수치는 quickfix 와 같은 자릿수로 낸다.
+줄 번호는 모두 1 기준이다. 수치는 quickfix 와 같은 자릿수로 낸다. 들여쓰기 2칸으로 줄을 바꿔 찍고, `spans` 의 각 구간과 `range` 는 한 줄(`[6, 12]`)로 찍는다.
 
 ## 2. 라이브러리 설계
 
@@ -290,7 +291,7 @@ namespace idt{
 3. `(` 바로 앞이 `]` 이면 람다다. 람다는 세지 않는다.
 4. 하나를 세면 그 몸통의 `{` 까지 건너뛴다(초기화 목록의 괄호를 다시 세지 않는다).
 
-선언(`;`)·`= default`·`= 0`, 전처리 줄 안의 정의(매크로)는 세지 않는다. 한 줄 정의(`auto f() const->int{ return x; }`)는 센다. 매크로 호출이 `(…){` 꼴이면 함수로 센다 — 시험 틀의 매크로가 실제로 함수를 정의하므로 틀린 값이 아니다. 기획안 G13(뜻 없는 쪼개기)을 래퍼가 보도록 내는 곁 숫자이며, 판정에는 쓰지 않는다.
+선언(`;`)·`= default`·`= 0`, 전처리 줄 안의 정의(매크로)는 세지 않는다. 토큰은 코드 줄마다 자르므로, 여러 줄에 걸친 원시 문자열 근처에서는 괄호 짝이 어긋나 값이 하나쯤 틀릴 수 있다. 한 줄 정의(`auto f() const->int{ return x; }`)는 센다. 매크로 호출이 `(…){` 꼴이면 함수로 센다 — 시험 틀의 매크로가 실제로 함수를 정의하므로 틀린 값이 아니다. 기획안 G13(뜻 없는 쪼개기)을 래퍼가 보도록 내는 곁 숫자이며, 판정에는 쓰지 않는다.
 
 ## 3. 줄 분류와 깊이
 
