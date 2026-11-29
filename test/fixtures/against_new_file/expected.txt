@@ -1,0 +1,5 @@
+x.cpp:6:1: [indentangle] new 1x6 a=6 s=99.99 debt=0.06
+x.cpp:9:1: [indentangle] new 2x2 a=4 s=100.00 debt=0.01
+x.cpp:2:1: [indentangle] new 1x1 a=1 s=100.00 debt=0.00
+[indentangle] x.cpp score 100.00 -> 99.99 debt 0.00 -> 0.07 cells 0 -> 9 blocks 0 -> 3 lines 0 -> 11 functions 0 -> 2 macro 0 -> 0
+[indentangle] 1 file(s), score 100.00 -> 99.99 debt 0.00 -> 0.07 cells 0 -> 9, touched 3 block(s): 0 grown, 0 shrunk, 3 new, 0 same, a0=600 p=2

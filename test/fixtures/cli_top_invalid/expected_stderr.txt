@@ -2,3 +2,4 @@ error: invalid --top value: -3
 usage:
   indentangle <file|directory>... [-r] [--top <N|all>] [--a0 <x>] [--p <x>]
   indentangle <file> -b <start>:<end>    (e.g. 3:50, 3:, :50)
+  indentangle <file|directory>... --against <baseline-dir>

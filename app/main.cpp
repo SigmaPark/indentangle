@@ -5,6 +5,7 @@
 
 #include "cli.hpp"
 #include "output.hpp"
+#include "run.hpp"
 #include "sources.hpp"
 
 auto main(int const argc, char const * const *argv)->int{
@@ -28,26 +29,9 @@ auto main(int const argc, char const * const *argv)->int{
 		return 2;
 	}
 
-	std::vector<idt::File_result> results;
-	bool unreadable = false;
+	idt::Run const run = idt::Measure_files(*files, *opt);
 
-	for(std::string const &path : *files){
-		std::optional<idt::Lines> const lines = idt::Read_lines(path);
+	idt::Print_quickfix(run.results, *opt);
 
-		if(!lines){
-			std::cerr << "error: cannot read: " << path << "\n";
-			unreadable = true;
-
-			continue;
-		}
-
-		idt::Line_span const range = opt->range.value_or(idt::Whole_file());
-		idt::Report const now = idt::Measure(*lines, range, opt->params);
-
-		results.push_back(idt::File_result{ path, now });
-	}
-
-	idt::Print_quickfix(results, *opt);
-
-	return unreadable ? 2 : 0;
+	return run.failed ? 2 : 0;
 }

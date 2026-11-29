@@ -142,6 +142,14 @@ auto idt::Apply_option(
 		return v && Apply_param(a, *v, a == "--a0" ? o.params.a0 : o.params.p);
 	}
 
+	if(a == "--against"){
+		std::optional<std::string> const v = Take_value(args, i);
+
+		o.against = v;
+
+		return v.has_value();
+	}
+
 	if(a == "-b"){
 		if(i + 1 >= args.size()){
 			std::cerr << "error: -b requires a range argument (e.g. 3:50, 3:, :50)\n";
@@ -159,7 +167,7 @@ auto idt::Apply_option(
 //--//--//--//--//-$//--//--//--//--//-$//--//--//--//--//-$//--//--//--//--//-$//--//--//--//--//-$
 
 auto idt::Parse_args(std::vector<std::string> const &args)->std::optional<Options>{
-	Options o{ {}, false, std::size_t(10), std::nullopt, Default_params() };
+	Options o{ {}, false, std::size_t(10), std::nullopt, Default_params(), std::nullopt };
 
 	for(std::size_t i = 0; i < args.size(); ++i){
 		bool const option = args[i].size() > 1 && args[i].front() == '-';
@@ -184,5 +192,6 @@ void idt::Print_usage(){
 	std::cerr
 	<< "usage:\n"
 	<< "  indentangle <file|directory>... [-r] [--top <N|all>] [--a0 <x>] [--p <x>]\n"
-	<< "  indentangle <file> -b <start>:<end>    (e.g. 3:50, 3:, :50)\n";
+	<< "  indentangle <file> -b <start>:<end>    (e.g. 3:50, 3:, :50)\n"
+	<< "  indentangle <file|directory>... --against <baseline-dir>\n";
 }

@@ -1,0 +1,15 @@
+int helper(int v){
+	return v + 1;
+}
+
+void run(int x){
+	int y = x;
+
+	if(y > 0){
+		use(y);
+		log(y);
+		trace(y);
+	}
+
+	finish(y);
+}

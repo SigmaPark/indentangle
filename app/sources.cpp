@@ -12,6 +12,7 @@ namespace fs = std::filesystem;
 namespace idt{
 	static auto is_target_source(fs::path const &p)->bool;
 	static auto Collect_sources(fs::path const &dir, bool const recur)->std::vector<std::string>;
+	static auto Combination_error(Options const &opt)->std::string;
 }
 //--//--//--//--//-$//--//--//--//--//-$//--//--//--//--//-$//--//--//--//--//-$//--//--//--//--//-$
 
@@ -81,20 +82,37 @@ auto idt::Read_lines(std::string const &path)->std::optional<Lines>{
 	return lines;
 }
 
-auto idt::is_valid_combination(Options const &opt)->bool{
-	if(!opt.range){
-		return true;
-	}
-
+auto idt::Combination_error(Options const &opt)->std::string{
 	std::error_code ec;
 
-	std::string const  
-		error
-		= opt.recur ? "-b cannot be combined with -r"
+	auto const  
+		absolute_f
+		= [](std::string const &t)->bool{ return fs::path(t).is_absolute(); }
+	;
+
+	if( opt.against && !fs::is_directory(*opt.against, ec) ){
+		return "--against requires a directory: " + *opt.against;
+	}
+
+	if( opt.against && std::any_of(opt.targets.cbegin(), opt.targets.cend(), absolute_f) ){
+		return "--against requires relative target paths";
+	}
+
+	if(!opt.range){
+		return std::string();
+	}
+
+	return
+		opt.recur ? "-b cannot be combined with -r"
+		: opt.against ? "-b cannot be combined with --against"
 		: opt.targets.size() != 1 ? "-b requires exactly one file"
 		: fs::is_directory(opt.targets.front(), ec) ? "-b requires a file, not a directory"
 		: ""
 	;
+}
+
+auto idt::is_valid_combination(Options const &opt)->bool{
+	std::string const error = Combination_error(opt);
 
 	if(!error.empty()){
 		std::cerr << "error: " << error << "\n";

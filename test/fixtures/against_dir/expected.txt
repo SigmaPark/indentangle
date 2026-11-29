@@ -1,0 +1,5 @@
+src/a.cpp:6:1: [indentangle] grown 1x7 a=7 s=99.99 debt=0.10 was 1x6 a=6 debt=0.06
+src/a.cpp:9:1: [indentangle] grown 2x3 a=6 s=99.99 debt=0.03 was 2x2 a=4 debt=0.01
+[indentangle] src/a.cpp score 99.99 -> 99.99 debt 0.07 -> 0.13 cells 9 -> 11 blocks 3 -> 3 lines 11 -> 12 functions 2 -> 2 macro 0 -> 0
+[indentangle] src/sub/b.cpp score 99.99 -> 99.99 debt 0.07 -> 0.07 cells 9 -> 9 blocks 3 -> 3 lines 11 -> 11 functions 2 -> 2 macro 0 -> 0
+[indentangle] 2 file(s), score 99.99 -> 99.99 debt 0.14 -> 0.19 cells 18 -> 20, touched 2 block(s): 2 grown, 0 shrunk, 0 new, 0 same, a0=600 p=2
