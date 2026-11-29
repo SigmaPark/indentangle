@@ -11,7 +11,7 @@ namespace idt{
 
 	struct Matching{
 		std::vector<bool> kept;
-		std::vector<std::size_t> removed;
+		std::vector<std::size_t> unmatched_base;
 	};
 
 	static auto Identity_of(Scored_block const &b)->Identity;
@@ -47,7 +47,7 @@ auto idt::Match_identities(Report const &base, Report const &now)->Matching{
 
 	for(std::size_t i = 0; i < base.blocks.size(); ++i){
 		if(!consumed[i]){
-			m.removed.push_back(i);
+			m.unmatched_base.push_back(i);
 		}
 	}
 
@@ -90,7 +90,7 @@ auto idt::Compare(Report const &base, Report const &now)->Delta{
 	Matching const matching = Match_identities(base, now);
 	std::vector<std::size_t> const ordinals = Ordinals(now);
 	Anchor_map const anchors = By_anchor(base);
-	Delta delta{ {}, matching.removed };
+	Delta delta{ {}, matching.unmatched_base };
 
 	for(std::size_t j = 0; j < now.blocks.size(); ++j){
 		if(matching.kept[j]){

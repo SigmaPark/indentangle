@@ -219,9 +219,9 @@ void idt::Write_file(
 	}
 
 	w.close();
-	w.key("removed").array();
+	w.key("unmatched_base").array();
 
-	for(std::size_t const i : r.delta.removed){
+	for(std::size_t const i : r.delta.unmatched_base){
 		Write_base_block(w, r.base->blocks[i]);
 	}
 

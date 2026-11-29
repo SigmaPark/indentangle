@@ -131,7 +131,7 @@
           }
         }
       ],
-      "removed": [
+      "unmatched_base": [
         {
           "line": 2,
           "depth": 1,
@@ -184,7 +184,7 @@
           "base": null
         }
       ],
-      "removed": []
+      "unmatched_base": []
     }
   ],
   "total": {

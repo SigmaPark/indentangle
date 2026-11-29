@@ -121,7 +121,7 @@ sak 과 다르게 하는 곳과 이유는 이렇다.
 - 블록 목록은 **손댄 블록만**, 빚이 큰 순서로 찍는다. 손대지 않은 블록의 빚은 파일 줄의 합계에만 든다.
 - **`same` 블록은 할 일 줄로 찍지 않는다.** 합계 줄의 `touched N block(s): … K same` 수와 JSON(§1.7)에는 남는다. 넓이가 그대로라 고칠 것이 없는데, 클래스 안의 메서드 이름만 바꿔도 머리 줄을 품은 클래스 몸통이 `same` 이 되어(§6.3) 빚이 큰 순서의 목록 위쪽을 차지하기 때문이다. **[결정, 2026-12-01]**
 - `--top` 은 `same` 을 뺀 손댄 블록 목록에 건다. `--top 10` 은 `same` 이 아닌 블록을 열 개까지 찍는다.
-- **기준선에서 사라진 블록(`removed`)은 quickfix 에 찍지 않고 JSON 의 `removed[]` 에만 담는다.** 사라진 블록은 지금 파일에 줄이 없어 `경로:줄:열` 로 가리킬 자리가 없고, 지운 것은 빚이 주는 일이라 할 일이 아니며, 그 효과는 파일 줄의 `debt a -> b` 에 이미 드러난다. **[결정, 2026-12-01]**
+- **짝 없는 기준선 블록은 quickfix 에 찍지 않고 JSON 의 `unmatched_base[]` 에만 담는다.** 이 목록은 지금 파일의 어느 블록과도 신원(깊이, 코드 줄 내용의 해시)이 맞지 않은 기준선 블록 전부다. 지운 블록만이 아니라 `grown`·`shrunk`·`same` 으로 찍힌 블록의 기준선 쪽도 든다(§6.3). 파일 빚의 차이를 재구성하려고 있는 목록이다. 할 일 줄로 찍지 않는 까닭은 이렇다. 모두 기준선 블록이라 그 줄 번호는 지금 파일의 줄이 아니어서 `경로:줄:열` 로 가리킬 자리가 없다. 지금 블록과 짝지어진 것은 그 지금 블록의 줄에 `was …` 로 이미 찍힌다. 나머지는 지워졌거나 모양이 바뀐 블록의 옛 모습이라 고칠 대상이 아니며, 빚의 증감은 파일 줄의 `debt a -> b` 에 이미 드러난다. **[결정, 2026-12-01]**
 - 좋아진 것도 찍는다. 퀄리파이어는 당근이다.
 - 기준선 폴더에 그 파일이 없으면(새 파일) 기준선을 빈 파일로 보고, 모든 블록이 `new` 다.
 
@@ -156,9 +156,9 @@ sak 과 같은 원칙이다 — **파일 전체로 줄 정보와 블록을 세�
 | 자리 | 필드 |
 |---|---|
 | 맨 위 | `tool`, `version`, `params{a0, p}`, `against`(경로 또는 null), `range`([시작, 끝] 또는 null), `files[]`, `total`, `gate` |
-| `files[]` | `path`, `code_lines`, `cells`, `blocks_count`, `score`, `debt`, `functions`, `macro_lines`, `base{…같은 필드}`(없으면 null), `blocks[]`, `removed[]` |
+| `files[]` | `path`, `code_lines`, `cells`, `blocks_count`, `score`, `debt`, `functions`, `macro_lines`, `base{…같은 필드}`(없으면 null), `blocks[]`, `unmatched_base[]` |
 | `blocks[]` | `line`, `depth`, `length`, `cells`, `spans[[첫 줄, 끝 줄]]`, `area`, `score`, `debt`, `state`(없으면 null), `header`(머리 줄 번호 또는 null), `scope`(이름공간·`extern "C"` 블록이면 true), `hash`(16자리 16진), `base{line, depth, length, area, debt}`(없으면 null) |
-| `removed[]` | 기준선에 있었으나 지금 짝 없이 사라진 블록 `{line, depth, length, area, debt}`. `line` 은 기준선 파일의 줄 번호다. 파일 빚의 차이를 재구성하는 데 쓴다(§6.3). JSON 에만 있고 quickfix 에는 없다(§1.4) |
+| `unmatched_base[]` | 지금 파일의 어느 블록과도 신원으로 짝지어지지 않은 기준선 블록 `{line, depth, length, area, debt}` 전부. 지운 블록뿐 아니라 `grown`·`shrunk`·`same` 블록의 기준선 쪽도 든다. `line` 은 기준선 파일의 줄 번호다. 파일 빚의 차이를 재구성하는 데 쓴다(§6.3). JSON 에만 있고 quickfix 에는 없다(§1.4) |
 | `total` | `files`, `cells`, `score`, `debt`, `base{cells, score, debt}`, `touched{count, grown, shrunk, new, same}` (`--against` 가 없으면 `base`·`touched` 가 null) |
 | `gate` | `enabled`(지금은 늘 false), `floor`(150), `failed[]`(비어 있음) |
 
@@ -239,7 +239,7 @@ namespace idt{
 
 	struct Delta{
 		std::vector<Touched> touched;
-		std::vector<std::size_t> removed;
+		std::vector<std::size_t> unmatched_base;
 	};
 
 	auto is_transparent(Line_kind const kind)->bool;
@@ -423,9 +423,9 @@ namespace idt{
 
 **짝짓기와 상태.** 손댄 블록의 기준선 짝은 **(anchor, 같은 anchor 안의 순번)** 이 같은 기준선 블록이다. anchor 는 (깊이, 바깥 블록들의 머리 줄 글, 자기 머리 줄 글)의 해시다. 짝이 있으면 넓이를 견주어 `grown`·`shrunk`·`same`, 없으면 `new` 다. 짝짓기는 설명을 위한 것이고, 파일 빚의 차이는 짝짓기 없이도 정확하다.
 
-	ΔDebt = Σ(손댄 블록) debt − Σ(사라진 기준선 블록) debt
+	ΔDebt = Σ(손댄 블록) debt − Σ(짝 없는 기준선 블록) debt
 
-«사라진 기준선 블록»은 지금의 «그대로» 블록과 신원으로 짝지어지지 않고 남은 기준선 블록이다. 손대지 않은 블록은 양쪽에서 같은 L 과 깊이를 가지므로 지워진다. JSON 의 `removed[]` 가 이 목록이다.
+«짝 없는 기준선 블록»은 지금의 «그대로» 블록과 신원으로 짝지어지지 않고 남은 기준선 블록이다. 지운 블록만이 아니다 — 손댄 블록은 신원이 바뀐 블록이므로, `grown`·`shrunk`·`same` 으로 찍힌 블록의 기준선 쪽도 여기에 든다(anchor 짝짓기는 `was` 를 찍기 위한 것이라 이 목록과 무관하다). 손대지 않은 블록은 양쪽에서 같은 L 과 깊이를 가지므로 지워진다. JSON 의 `unmatched_base[]` 가 이 목록이고, `Delta::unmatched_base` 가 그 차례 번호다.
 
 **에이전트 목록에서 빼기.** 이름공간 계열 블록은 손댄 블록 목록·수에서 빠진다(§4.3). 위 등식에는 그대로 든다.
 

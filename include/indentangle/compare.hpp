@@ -17,7 +17,7 @@ namespace idt{
 
 	struct Delta{
 		std::vector<Touched> touched;
-		std::vector<std::size_t> removed;
+		std::vector<std::size_t> unmatched_base;
 	};
 
 	auto Compare(Report const &base, Report const &now)->Delta;

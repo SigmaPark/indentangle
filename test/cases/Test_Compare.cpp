@@ -37,7 +37,7 @@ static auto Reconstructs(Diff const &d)->bool{
 		gained += d.now.blocks[t.now].debt;
 	}
 
-	for(std::size_t const i : d.delta.removed){
+	for(std::size_t const i : d.delta.unmatched_base){
 		lost += d.base.blocks[i].debt;
 	}
 
@@ -61,7 +61,7 @@ static auto Comment_and_blank_only()->void{
 	Diff const d = Diff_of(Base, now);
 
 	H2U_ASSERT(d.delta.touched.empty());
-	H2U_ASSERT(d.delta.removed.empty());
+	H2U_ASSERT(d.delta.unmatched_base.empty());
 }
 
 static auto Reformat_only()->void{
@@ -82,7 +82,7 @@ static auto Rename_only()->void{
 	Diff const d = Diff_of(Base, now);
 
 	H2U_ASSERT(d.delta.touched.empty());
-	H2U_ASSERT(d.delta.removed.empty());
+	H2U_ASSERT(d.delta.unmatched_base.empty());
 }
 
 static auto Move_whole_function()->void{
@@ -129,7 +129,7 @@ static auto Removed_function()->void{
 	Diff const d = Diff_of(Base, now);
 
 	H2U_ASSERT(d.delta.touched.empty());
-	H2U_ASSERT(d.delta.removed.size() == 1);
+	H2U_ASSERT(d.delta.unmatched_base.size() == 1);
 	H2U_ASSERT( Reconstructs(d) );
 }
 
