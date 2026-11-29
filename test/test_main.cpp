@@ -6,6 +6,7 @@
 #include "cases/Test_Block_Score.hpp"
 #include "cases/Test_Blocks.hpp"
 #include "cases/Test_Census.hpp"
+#include "cases/Test_Compare.hpp"
 #include "cases/Test_Holes.hpp"
 #include "cases/Test_Profile.hpp"
 #include "cases/Test_Range.hpp"
@@ -22,7 +23,8 @@ auto main(int const, char const * const *)->int{
 			idtt::Test_Holes::test,
 			idtt::Test_Census::test,
 			idtt::Test_Aggregate::test,
-			idtt::Test_Range::test
+			idtt::Test_Range::test,
+			idtt::Test_Compare::test
 		}
 	;
 
