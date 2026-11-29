@@ -12,6 +12,7 @@ namespace idt{
 		std::vector<std::string> targets;
 		bool recur;
 		std::optional<std::size_t> top;
+		std::optional<Line_span> range;
 		Params params;
 	};
 

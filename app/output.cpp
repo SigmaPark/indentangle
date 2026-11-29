@@ -15,7 +15,7 @@ namespace idt{
 	)->std::vector<Entry>;
 
 	static auto Shape(Scored_block const &b)->std::string;
-	static void Print_block(File_result const &r, Scored_block const &b);
+	static void Print_block(File_result const &r, Scored_block const &b, Options const &opt);
 	static void Print_file(File_result const &r);
 	static void Print_total(std::vector<File_result> const &results, Options const &opt);
 }
@@ -28,7 +28,9 @@ auto idt::Listing(
 
 	for(std::size_t f = 0; f < results.size(); ++f){
 		for(std::size_t b = 0; b < results[f].now.blocks.size(); ++b){
-			entries.push_back(Entry{ f, b });
+			if(results[f].now.blocks[b].cells != 0){
+				entries.push_back(Entry{ f, b });
+			}
 		}
 	}
 
@@ -65,10 +67,16 @@ auto idt::Shape(Scored_block const &b)->std::string{
 	;
 }
 
-void idt::Print_block(File_result const &r, Scored_block const &b){
+void idt::Print_block(File_result const &r, Scored_block const &b, Options const &opt){
 	std::cout
 	<< r.path << ":" << b.block.spans.front().first + 1 << ":1: [indentangle] " << Shape(b)
-	<< " a=" << b.area << " s=" << Fixed2(b.score) << " debt=" << Fixed2(b.debt) << "\n";
+	<< " a=" << b.area << " s=" << Fixed2(b.score) << " debt=" << Fixed2(b.debt);
+
+	if(opt.range){
+		std::cout << " cells=" << b.cells;
+	}
+
+	std::cout << "\n";
 }
 
 void idt::Print_file(File_result const &r){
@@ -117,7 +125,7 @@ auto idt::Shortest(double const x)->std::string{
 
 void idt::Print_quickfix(std::vector<File_result> const &results, Options const &opt){
 	for( Entry const &e : Listing(results, opt) ){
-		Print_block(results[e.file], results[e.file].now.blocks[e.block]);
+		Print_block(results[e.file], results[e.file].now.blocks[e.block], opt);
 	}
 
 	for(File_result const &r : results){

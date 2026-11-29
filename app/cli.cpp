@@ -11,7 +11,9 @@ namespace idt{
 		std::vector<std::string> const &args, std::size_t &i
 	)->std::optional<std::string>;
 
+	static auto Parse_range(std::string const &s)->std::optional<Line_span>;
 	static auto Apply_top(std::string const &value, Options &o)->bool;
+	static auto Apply_range(std::string const &value, Options &o)->bool;
 
 	static auto Apply_option(
 		std::vector<std::string> const &args, std::size_t &i, Options &o
@@ -44,6 +46,24 @@ auto idt::Take_value(
 	return args[++i];
 }
 
+auto idt::Parse_range(std::string const &s)->std::optional<Line_span>{
+	std::size_t const colon = s.find(':');
+
+	if(colon == std::string::npos){
+		return std::nullopt;
+	}
+
+	std::string const head = s.substr(0, colon), tail = s.substr(colon + 1);
+	std::optional<std::size_t> const start = head.empty() ? std::size_t(1) : Parse_count(head);
+	std::optional<std::size_t> const end = tail.empty() ? No_line : Parse_count(tail);
+
+	if(!start || !end || *start == 0 || *end == 0 || *start > *end){
+		return std::nullopt;
+	}
+
+	return Line_span{ *start - 1, *end == No_line ? No_line : *end - 1 };
+}
+
 auto idt::Apply_top(std::string const &value, Options &o)->bool{
 	std::optional<std::size_t> const n = Parse_count(value);
 
@@ -56,6 +76,16 @@ auto idt::Apply_top(std::string const &value, Options &o)->bool{
 	o.top = n;
 
 	return true;
+}
+
+auto idt::Apply_range(std::string const &value, Options &o)->bool{
+	o.range = Parse_range(value);
+
+	if(!o.range){
+		std::cerr << "error: invalid -b range: " << value << "\n";
+	}
+
+	return o.range.has_value();
 }
 
 auto idt::Apply_option(
@@ -75,6 +105,16 @@ auto idt::Apply_option(
 		return v && Apply_top(*v, o);
 	}
 
+	if(a == "-b"){
+		if(i + 1 >= args.size()){
+			std::cerr << "error: -b requires a range argument (e.g. 3:50, 3:, :50)\n";
+
+			return false;
+		}
+
+		return Apply_range(args[++i], o);
+	}
+
 	std::cerr << "error: unknown option: " << a << "\n";
 
 	return false;
@@ -82,7 +122,7 @@ auto idt::Apply_option(
 //--//--//--//--//-$//--//--//--//--//-$//--//--//--//--//-$//--//--//--//--//-$//--//--//--//--//-$
 
 auto idt::Parse_args(std::vector<std::string> const &args)->std::optional<Options>{
-	Options o{ {}, false, std::size_t(10), Default_params() };
+	Options o{ {}, false, std::size_t(10), std::nullopt, Default_params() };
 
 	for(std::size_t i = 0; i < args.size(); ++i){
 		bool const option = args[i].size() > 1 && args[i].front() == '-';
@@ -106,5 +146,6 @@ auto idt::Parse_args(std::vector<std::string> const &args)->std::optional<Option
 void idt::Print_usage(){
 	std::cerr
 	<< "usage:\n"
-	<< "  indentangle <file|directory>... [-r] [--top <N|all>]\n";
+	<< "  indentangle <file|directory>... [-r] [--top <N|all>]\n"
+	<< "  indentangle <file> -b <start>:<end>    (e.g. 3:50, 3:, :50)\n";
 }

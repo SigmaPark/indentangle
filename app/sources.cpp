@@ -81,6 +81,28 @@ auto idt::Read_lines(std::string const &path)->std::optional<Lines>{
 	return lines;
 }
 
+auto idt::is_valid_combination(Options const &opt)->bool{
+	if(!opt.range){
+		return true;
+	}
+
+	std::error_code ec;
+
+	std::string const  
+		error
+		= opt.recur ? "-b cannot be combined with -r"
+		: opt.targets.size() != 1 ? "-b requires exactly one file"
+		: fs::is_directory(opt.targets.front(), ec) ? "-b requires a file, not a directory"
+		: ""
+	;
+
+	if(!error.empty()){
+		std::cerr << "error: " << error << "\n";
+	}
+
+	return error.empty();
+}
+
 auto idt::Expand_targets(
 	std::vector<std::string> const &targets, bool const recur
 )->std::optional< std::vector<std::string> >{

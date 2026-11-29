@@ -1,0 +1,4 @@
+error: invalid -b range: x
+usage:
+  indentangle <file|directory>... [-r] [--top <N|all>]
+  indentangle <file> -b <start>:<end>    (e.g. 3:50, 3:, :50)

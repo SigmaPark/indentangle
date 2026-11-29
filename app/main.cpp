@@ -16,6 +16,10 @@ auto main(int const argc, char const * const *argv)->int{
 		return 2;
 	}
 
+	if( !idt::is_valid_combination(*opt) ){
+		return 2;
+	}
+
 	std::optional< std::vector<std::string> > const  
 		files = idt::Expand_targets(opt->targets, opt->recur)
 	;
@@ -37,7 +41,8 @@ auto main(int const argc, char const * const *argv)->int{
 			continue;
 		}
 
-		idt::Report const now = idt::Measure(*lines, idt::Whole_file(), opt->params);
+		idt::Line_span const range = opt->range.value_or(idt::Whole_file());
+		idt::Report const now = idt::Measure(*lines, range, opt->params);
 
 		results.push_back(idt::File_result{ path, now });
 	}
