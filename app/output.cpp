@@ -3,6 +3,7 @@
 #include <algorithm>
 #include <cstdio>
 #include <iostream>
+#include <iterator>
 
 namespace idt{
 	static auto Shape(Scored_block const &b)->std::string;
@@ -153,7 +154,7 @@ auto idt::Touched_entries(File_result const &r, std::size_t const file)->std::ve
 	return entries;
 }
 
-auto idt::Listing(
+auto idt::Ranked(
 	std::vector<File_result> const &results, Options const &opt
 )->std::vector<Entry>{
 	std::vector<Entry> entries;
@@ -179,6 +180,20 @@ auto idt::Listing(
 
 			return dx != dy ? dx > dy : px != py ? px < py : x.block < y.block;
 		}
+	);
+
+	return entries;
+}
+
+auto idt::Listing(
+	std::vector<File_result> const &results, Options const &opt
+)->std::vector<Entry>{
+	std::vector<Entry> const ranked = Ranked(results, opt);
+	std::vector<Entry> entries;
+
+	std::copy_if(
+		ranked.cbegin(), ranked.cend(), std::back_inserter(entries),
+		[](Entry const &e)->bool{ return !e.touched || e.touched->change != Change::same; }
 	);
 
 	if(opt.top && *opt.top < entries.size()){

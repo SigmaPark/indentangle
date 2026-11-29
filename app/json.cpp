@@ -287,8 +287,12 @@ void idt::Write_head(Json_writer &w, Options const &opt){
 //--//--//--//--//-$//--//--//--//--//-$//--//--//--//--//-$//--//--//--//--//-$//--//--//--//--//-$
 
 void idt::Print_json(std::vector<File_result> const &results, Options const &opt){
-	std::vector<Entry> const listing = Listing(results, opt);
+	std::vector<Entry> listing = Ranked(results, opt);
 	Json_writer w(std::cout);
+
+	if(opt.top && *opt.top < listing.size()){
+		listing.resize(*opt.top);
+	}
 
 	w.object();
 	Write_head(w, opt);

@@ -31,6 +31,10 @@ namespace idt{
 	auto Change_word(Change const change)->std::string;
 	auto Touched_entries(File_result const &r, std::size_t const file)->std::vector<Entry>;
 
+	auto Ranked(
+		std::vector<File_result> const &results, Options const &opt
+	)->std::vector<Entry>;
+
 	auto Listing(
 		std::vector<File_result> const &results, Options const &opt
 	)->std::vector<Entry>;
