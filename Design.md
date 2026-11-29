@@ -121,6 +121,7 @@ sak 과 다르게 하는 곳과 이유는 이렇다.
 - 블록 목록은 **손댄 블록만**, 빚이 큰 순서로 찍는다. 손대지 않은 블록의 빚은 파일 줄의 합계에만 든다.
 - **`same` 블록은 할 일 줄로 찍지 않는다.** 합계 줄의 `touched N block(s): … K same` 수와 JSON(§1.7)에는 남는다. 넓이가 그대로라 고칠 것이 없는데, 클래스 안의 메서드 이름만 바꿔도 머리 줄을 품은 클래스 몸통이 `same` 이 되어(§6.3) 빚이 큰 순서의 목록 위쪽을 차지하기 때문이다. **[결정, 2026-12-01]**
 - `--top` 은 `same` 을 뺀 손댄 블록 목록에 건다. `--top 10` 은 `same` 이 아닌 블록을 열 개까지 찍는다.
+- **기준선에서 사라진 블록(`removed`)은 quickfix 에 찍지 않고 JSON 의 `removed[]` 에만 담는다.** 사라진 블록은 지금 파일에 줄이 없어 `경로:줄:열` 로 가리킬 자리가 없고, 지운 것은 빚이 주는 일이라 할 일이 아니며, 그 효과는 파일 줄의 `debt a -> b` 에 이미 드러난다. **[결정, 2026-12-01]**
 - 좋아진 것도 찍는다. 퀄리파이어는 당근이다.
 - 기준선 폴더에 그 파일이 없으면(새 파일) 기준선을 빈 파일로 보고, 모든 블록이 `new` 다.
 
@@ -157,7 +158,7 @@ sak 과 같은 원칙이다 — **파일 전체로 줄 정보와 블록을 세�
 | 맨 위 | `tool`, `version`, `params{a0, p}`, `against`(경로 또는 null), `range`([시작, 끝] 또는 null), `files[]`, `total`, `gate` |
 | `files[]` | `path`, `code_lines`, `cells`, `blocks_count`, `score`, `debt`, `functions`, `macro_lines`, `base{…같은 필드}`(없으면 null), `blocks[]`, `removed[]` |
 | `blocks[]` | `line`, `depth`, `length`, `cells`, `spans[[첫 줄, 끝 줄]]`, `area`, `score`, `debt`, `state`(없으면 null), `header`(머리 줄 번호 또는 null), `scope`(이름공간·`extern "C"` 블록이면 true), `hash`(16자리 16진), `base{line, depth, length, area, debt}`(없으면 null) |
-| `removed[]` | 기준선에 있었으나 지금 짝 없이 사라진 블록 `{line, depth, length, area, debt}`. 파일 빚의 차이를 재구성하는 데 쓴다(§6.3) |
+| `removed[]` | 기준선에 있었으나 지금 짝 없이 사라진 블록 `{line, depth, length, area, debt}`. `line` 은 기준선 파일의 줄 번호다. 파일 빚의 차이를 재구성하는 데 쓴다(§6.3). JSON 에만 있고 quickfix 에는 없다(§1.4) |
 | `total` | `files`, `cells`, `score`, `debt`, `base{cells, score, debt}`, `touched{count, grown, shrunk, new, same}` (`--against` 가 없으면 `base`·`touched` 가 null) |
 | `gate` | `enabled`(지금은 늘 false), `floor`(150), `failed[]`(비어 있음) |
 
