@@ -26,6 +26,7 @@ namespace idt{
 	static auto is_blank_char(char const c)->bool;
 	static auto is_blank_line(std::string const &line)->bool;
 	static auto is_directive(std::string const &line)->bool;
+	static auto Directive_kind(std::string const &line)->Line_kind;
 	static auto is_access_label(std::string const &code)->bool;
 	static auto Ident_run_before(std::string const &line, std::size_t const pos)->std::string;
 
@@ -42,7 +43,7 @@ namespace idt{
 
 	static auto Kind_of(
 		std::string const &line, Line_scan const &scan, Carry const incoming,
-		bool const in_directive
+		std::optional<Line_kind> const directive
 	)->Line_kind;
 
 	static void Fill_transparent_depths(std::vector<Line_info> &infos);
@@ -259,6 +260,14 @@ auto idt::is_directive(std::string const &line)->bool{
 	return head != line.cend() && *head == '#';
 }
 
+auto idt::Directive_kind(std::string const &line)->Line_kind{
+	std::size_t const found = line.find_first_not_of( " \t", line.find('#') + 1 );
+	auto const word = line.cbegin() + std::min(found, line.size());
+	auto const end = std::find_if_not(word, line.cend(), is_ident_char);
+
+	return std::string(word, end) == "define" ? Line_kind::macro : Line_kind::preproc;
+}
+
 auto idt::is_access_label(std::string const &code)->bool{
 	return code == "public:" || code == "protected:" || code == "private:";
 }
@@ -338,12 +347,16 @@ auto idt::Leading_depth(std::string const &line)->std::size_t{
 
 auto idt::Kind_of(
 	std::string const &line, Line_scan const &scan, Carry const incoming,
-	bool const in_directive
+	std::optional<Line_kind> const directive
 )->Line_kind{
 	bool const in_literal = incoming != Carry::none;
 
-	if(  in_directive || ( !in_literal && is_directive(line) )  ){
-		return Line_kind::preproc;
+	if(directive){
+		return *directive;
+	}
+
+	if( !in_literal && is_directive(line) ){
+		return Directive_kind(line);
 	}
 
 	if(scan.has_code){
@@ -388,7 +401,7 @@ auto idt::is_transparent(Line_kind const kind)->bool{ return kind != Line_kind::
 auto idt::Profile(Lines const &lines)->std::vector<Line_info>{
 	std::vector<Line_info> infos;
 	Scan_carry carry{ Carry::none, "" };
-	bool directive_open = false;
+	std::optional<Line_kind> directive;
 	std::size_t last_code_depth = 0, literal_depth = 0;
 
 	infos.reserve(lines.size());
@@ -396,7 +409,7 @@ auto idt::Profile(Lines const &lines)->std::vector<Line_info>{
 	for(std::string const &line : lines){
 		bool const in_literal = carry.kind != Carry::none;
 		Line_scan const scan = Scan_line(line, carry);
-		Line_kind const kind = Kind_of(line, scan, carry.kind, directive_open);
+		Line_kind const kind = Kind_of(line, scan, carry.kind, directive);
 		bool const is_code = kind == Line_kind::code;
 		std::size_t const depth = !is_code ? 0 : in_literal ? literal_depth : Leading_depth(line);
 
@@ -406,7 +419,10 @@ auto idt::Profile(Lines const &lines)->std::vector<Line_info>{
 		= scan.carry.kind != Carry::none && (!in_literal || scan.closed) ? last_code_depth
 		: literal_depth;
 
-		directive_open = kind == Line_kind::preproc && !line.empty() && line.back() == '\\';
+		bool const continued = !line.empty() && line.back() == '\\';
+		bool const in_directive = kind == Line_kind::preproc || kind == Line_kind::macro;
+
+		directive = in_directive && continued ? std::optional<Line_kind>(kind) : std::nullopt;
 		carry = scan.carry;
 		infos.push_back(Line_info{ kind, depth, is_code ? scan.code : std::string() });
 	}

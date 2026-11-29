@@ -7,7 +7,7 @@
 namespace idt{
 	using Lines = std::vector<std::string>;
 
-	enum class Line_kind{ code, blank, comment, preproc, literal_body, access_label };
+	enum class Line_kind{ code, blank, comment, preproc, macro, literal_body, access_label };
 
 	struct Line_info{
 		Line_kind kind;

@@ -8,5 +8,5 @@ spec.cpp:35:1: [indentangle] 2x40 a=80 s=98.22 debt=71.11
 spec.cpp:78:1: [indentangle] 1x50 a=50 s=99.31 debt=34.72
 spec.cpp:35:1: [indentangle] 1x40 a=40 s=99.56 debt=17.78
 spec.cpp:2:1: [indentangle] 1x30 a=30 s=99.75 debt=7.50
-[indentangle] spec.cpp score -131.05 debt 545270.00 cells 2360 blocks 10 lines 2082 functions 6
+[indentangle] spec.cpp score -131.05 debt 545270.00 cells 2360 blocks 10 lines 2082 functions 6 macro 0
 [indentangle] 1 file(s), score -131.05 debt 545270.00 cells 2360, a0=600 p=2

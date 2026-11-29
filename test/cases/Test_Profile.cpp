@@ -111,8 +111,21 @@ static auto Directive_continuation()->void{
 
 	H2U_ASSERT(
 		idtt::Kinds(lines)
-		== std::vector<Line_kind>{ Line_kind::preproc, Line_kind::preproc, Line_kind::code }
+		== std::vector<Line_kind>{ Line_kind::macro, Line_kind::macro, Line_kind::code }
 	);
+}
+
+static auto Directive_kinds()->void{
+	Lines const lines{
+		"#  define X 1", "#if defined(X)", "#include \"a.h\" \\", "\tmore", "#defined_not", "#endif"
+	};
+
+	std::vector<Line_kind> const want{
+		Line_kind::macro, Line_kind::preproc, Line_kind::preproc, Line_kind::preproc,
+		Line_kind::preproc, Line_kind::preproc
+	};
+
+	H2U_ASSERT( idtt::Kinds(lines) == want );
 }
 
 static auto Line_comment_continuation()->void{
@@ -142,6 +155,7 @@ H2U_HOW2USE_TESTS(idtt::Test_, Profile,){
 	::Continued_string,
 	::Normalized_code,
 	::Directive_continuation,
+	::Directive_kinds,
 	::Line_comment_continuation,
 	::Transparent_depth
 };

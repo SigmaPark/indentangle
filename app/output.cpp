@@ -71,7 +71,7 @@ void idt::Print_file(File_result const &r){
 	<< "[indentangle] " << r.path << " score " << Fixed2(r.now.score)
 	<< " debt " << Fixed2(r.now.debt) << " cells " << r.now.cells
 	<< " blocks " << r.now.blocks.size() << " lines " << r.now.census.code_lines
-	<< " functions " << r.now.census.functions << "\n";
+	<< " functions " << r.now.census.functions << " macro " << r.now.census.macro_lines << "\n";
 }
 
 void idt::Print_total(std::vector<File_result> const &results, Options const &opt){

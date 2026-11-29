@@ -284,15 +284,19 @@ auto idt::Body_brace(Tokens const &toks, std::size_t const from)->std::size_t{
 //--//--//--//--//-$//--//--//--//--//-$//--//--//--//--//-$//--//--//--//--//-$//--//--//--//--//-$
 
 auto idt::Take_census(std::vector<Line_info> const &infos)->Census{
-	std::size_t const  
-		code_lines
-		= std::count_if(
-			infos.cbegin(), infos.cend(),
-			[](Line_info const &info)->bool{ return info.kind == Line_kind::code; }
-		)
+	auto const  
+		count_f
+		= [&infos](Line_kind const kind)->std::size_t{
+			return
+				std::count_if(
+					infos.cbegin(), infos.cend(),
+					[kind](Line_info const &info)->bool{ return info.kind == kind; }
+				)
+			;
+		}
 	;
 
-	return Census{ code_lines, Count_functions(infos) };
+	return Census{ count_f(Line_kind::code), count_f(Line_kind::macro), Count_functions(infos) };
 }
 
 auto idt::Count_functions(std::vector<Line_info> const &infos)->std::size_t{

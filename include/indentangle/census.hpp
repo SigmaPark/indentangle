@@ -8,6 +8,7 @@
 namespace idt{
 	struct Census{
 		std::size_t code_lines;
+		std::size_t macro_lines;
 		std::size_t functions;
 	};
 

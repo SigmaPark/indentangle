@@ -1,0 +1,7 @@
+plain.cpp:3:1: [indentangle] 2x4 a=8 s=99.98 debt=0.07
+plain.cpp:2:1: [indentangle] 1x6 a=6 s=99.99 debt=0.06
+plain.cpp:4:1: [indentangle] 3x2 a=6 s=99.99 debt=0.02
+hidden.cpp:10:1: [indentangle] 1x1 a=1 s=100.00 debt=0.00
+[indentangle] plain.cpp score 99.99 debt 0.15 cells 12 blocks 3 lines 8 functions 1 macro 0
+[indentangle] hidden.cpp score 100.00 debt 0.00 cells 1 blocks 1 lines 3 functions 1 macro 7
+[indentangle] 2 file(s), score 99.99 debt 0.15 cells 13, a0=600 p=2

@@ -87,7 +87,20 @@ static auto Code_line_count()->void{
 	idt::Census const census = idt::Take_census( idt::Profile(lines) );
 
 	H2U_ASSERT(census.code_lines == 3);
+	H2U_ASSERT(census.macro_lines == 0);
 	H2U_ASSERT(census.functions == 1);
+}
+
+static auto Macro_line_count()->void{
+	Lines const lines{
+		"#define ONE 1", "#define BODY(x) \\", "\tdo{ \\", "\t\tx; \\", "\t}while(0)",
+		"#if ONE", "#endif", "void f(){", "\tBODY(g());", "}"
+	};
+
+	idt::Census const census = idt::Take_census( idt::Profile(lines) );
+
+	H2U_ASSERT(census.macro_lines == 5);
+	H2U_ASSERT(census.code_lines == 3);
 }
 //--//--//--//--//-$//--//--//--//--//-$//--//--//--//--//-$//--//--//--//--//-$//--//--//--//--//-$
 
@@ -100,5 +113,6 @@ H2U_HOW2USE_TESTS(idtt::Test_, Census,){
 	::Multi_line_signature,
 	::Operators,
 	::Literals_are_opaque,
-	::Code_line_count
+	::Code_line_count,
+	::Macro_line_count
 };
