@@ -1,0 +1,12 @@
+a.cpp:123:1: [indentangle] 3x14 a=42 s=99.51 debt=6.86
+a.cpp:158:1: [indentangle] 2x16 a=32 s=99.72 debt=4.55
+a.cpp:78:1: [indentangle] 3x11 a=33 s=99.70 debt=3.33
+a.cpp:123:1: [indentangle] 2x14 a=28 s=99.78 debt=3.05
+a.cpp:107:1: [indentangle] 2x13 a=26 s=99.81 debt=2.44
+a.cpp:78:1: [indentangle] 2x11 a=22 s=99.87 debt=1.48
+a.cpp:42:1: [indentangle] 3x8 a=24 s=99.84 debt=1.28
+a.cpp:158:1: [indentangle] 1x16 a=16 s=99.93 debt=1.14
+a.cpp:65:1: [indentangle] 2x10 a=20 s=99.89 debt=1.11
+a.cpp:140:1: [indentangle] 1x15 a=15 s=99.94 debt=0.94
+[indentangle] a.cpp score 99.88 debt 30.71 cells 259 blocks 27 lines 161 functions 14 macro 0
+[indentangle] 1 file(s), score 99.88 debt 30.71 cells 259, a0=600 p=2

@@ -1,0 +1,18 @@
+class Counter{
+public:
+	auto current() const->int{
+		return _value;
+	}
+
+	void bump(int step){
+		_value += step;
+	}
+
+private:
+	int _value = 0;
+};
+
+void drive(Counter &c){
+	c.bump(1);
+	c.bump(2);
+}

@@ -1,0 +1,11 @@
+namespace n{
+	void f(){
+		if(x){
+			g("q\"uote");
+		}
+	}
+}
+namespace n{
+	int y;
+}
+#define M 1

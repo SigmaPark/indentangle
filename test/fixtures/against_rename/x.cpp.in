@@ -1,0 +1,14 @@
+int increment(int v){
+	return v + 1;
+}
+
+void execute(int x){
+	int y = x;
+
+	if(y > 0){
+		use(y);
+		log(y);
+	}
+
+	finish(y);
+}

@@ -1,0 +1,4 @@
+x.cpp:8:1: [indentangle] grown 2x4 a=8 s=99.98 debt=0.07 was 2x3 a=6 debt=0.03
+x.cpp:9:1: [indentangle] grown 3x2 a=6 s=99.99 debt=0.02 was 3x1 a=3 debt=0.00
+[indentangle] x.cpp score 99.98 -> 99.98 debt 0.24 -> 0.38 cells 15 -> 18 blocks 4 -> 4 lines 11 -> 12 functions 1 -> 1 macro 0 -> 0
+[indentangle] 1 file(s), score 99.98 -> 99.98 debt 0.24 -> 0.38 cells 15 -> 18, touched 3 block(s): 2 grown, 0 shrunk, 0 new, 1 same, a0=600 p=2

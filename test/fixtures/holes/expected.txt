@@ -1,0 +1,9 @@
+base.cpp:11:1: [indentangle] 1x7 a=7 s=99.99 debt=0.10
+holed.cpp:15:1: [indentangle] 1x7 a=7 s=99.99 debt=0.10
+base.cpp:12:1: [indentangle] 2x2 a=4 s=100.00 debt=0.01
+holed.cpp:16:1: [indentangle] 2x2 a=4 s=100.00 debt=0.01
+base.cpp:3:1: [indentangle] 1x3 a=3 s=100.00 debt=0.01
+holed.cpp:3:1: [indentangle] 1x3 a=3 s=100.00 debt=0.01
+[indentangle] base.cpp score 99.99 debt 0.11 cells 12 blocks 3 lines 14 functions 1 macro 0
+[indentangle] holed.cpp score 99.99 debt 0.11 cells 12 blocks 3 lines 14 functions 1 macro 0
+[indentangle] 2 file(s), score 99.99 debt 0.22 cells 24, a0=600 p=2

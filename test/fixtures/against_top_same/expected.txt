@@ -1,0 +1,3 @@
+x.cpp:16:1: [indentangle] grown 1x2 a=2 s=100.00 debt=0.00 was 1x1 a=1 debt=0.00
+[indentangle] x.cpp score 99.99 -> 99.99 debt 0.10 -> 0.10 cells 10 -> 11 blocks 4 -> 4 lines 12 -> 13 functions 3 -> 3 macro 0 -> 0
+[indentangle] 1 file(s), score 99.99 -> 99.99 debt 0.10 -> 0.10 cells 10 -> 11, touched 2 block(s): 1 grown, 0 shrunk, 0 new, 1 same, a0=600 p=2

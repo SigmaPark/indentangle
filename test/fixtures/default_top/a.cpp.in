@@ -1,0 +1,174 @@
+void f0(){
+	step();
+	step();
+	step();
+}
+
+void f1(){
+		step();
+		step();
+		step();
+		step();
+}
+
+void f2(){
+			step();
+			step();
+			step();
+			step();
+			step();
+}
+
+void f3(){
+	step();
+	step();
+	step();
+	step();
+	step();
+	step();
+}
+
+void f4(){
+		step();
+		step();
+		step();
+		step();
+		step();
+		step();
+		step();
+}
+
+void f5(){
+			step();
+			step();
+			step();
+			step();
+			step();
+			step();
+			step();
+			step();
+}
+
+void f6(){
+	step();
+	step();
+	step();
+	step();
+	step();
+	step();
+	step();
+	step();
+	step();
+}
+
+void f7(){
+		step();
+		step();
+		step();
+		step();
+		step();
+		step();
+		step();
+		step();
+		step();
+		step();
+}
+
+void f8(){
+			step();
+			step();
+			step();
+			step();
+			step();
+			step();
+			step();
+			step();
+			step();
+			step();
+			step();
+}
+
+void f9(){
+	step();
+	step();
+	step();
+	step();
+	step();
+	step();
+	step();
+	step();
+	step();
+	step();
+	step();
+	step();
+}
+
+void f10(){
+		step();
+		step();
+		step();
+		step();
+		step();
+		step();
+		step();
+		step();
+		step();
+		step();
+		step();
+		step();
+		step();
+}
+
+void f11(){
+			step();
+			step();
+			step();
+			step();
+			step();
+			step();
+			step();
+			step();
+			step();
+			step();
+			step();
+			step();
+			step();
+			step();
+}
+
+void f12(){
+	step();
+	step();
+	step();
+	step();
+	step();
+	step();
+	step();
+	step();
+	step();
+	step();
+	step();
+	step();
+	step();
+	step();
+	step();
+}
+
+void f13(){
+		step();
+		step();
+		step();
+		step();
+		step();
+		step();
+		step();
+		step();
+		step();
+		step();
+		step();
+		step();
+		step();
+		step();
+		step();
+		step();
+}

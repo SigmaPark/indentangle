@@ -1,0 +1,91 @@
+{
+  "tool": "indentangle",
+  "version": "0.3.0",
+  "params": {
+    "a0": 600,
+    "p": 2
+  },
+  "against": null,
+  "range": null,
+  "files": [
+    {
+      "path": "a.cpp",
+      "code_lines": 10,
+      "cells": 10,
+      "blocks_count": 3,
+      "score": 99.99,
+      "debt": 0.09,
+      "functions": 1,
+      "macro_lines": 1,
+      "base": null,
+      "blocks": [
+        {
+          "line": 2,
+          "depth": 1,
+          "length": 6,
+          "cells": 6,
+          "spans": [
+            [2, 6],
+            [9, 9]
+          ],
+          "area": 6,
+          "score": 99.99,
+          "debt": 0.06,
+          "state": null,
+          "header": 1,
+          "scope": true,
+          "hash": "48cd27dcabbc3a38",
+          "base": null
+        },
+        {
+          "line": 3,
+          "depth": 2,
+          "length": 3,
+          "cells": 3,
+          "spans": [
+            [3, 5]
+          ],
+          "area": 6,
+          "score": 99.99,
+          "debt": 0.03,
+          "state": null,
+          "header": 2,
+          "scope": false,
+          "hash": "92d8491893a2532c",
+          "base": null
+        },
+        {
+          "line": 4,
+          "depth": 3,
+          "length": 1,
+          "cells": 1,
+          "spans": [
+            [4, 4]
+          ],
+          "area": 3,
+          "score": 100.00,
+          "debt": 0.00,
+          "state": null,
+          "header": 3,
+          "scope": false,
+          "hash": "99a7d8c90c31a30b",
+          "base": null
+        }
+      ],
+      "unmatched_base": []
+    }
+  ],
+  "total": {
+    "files": 1,
+    "cells": 10,
+    "score": 99.99,
+    "debt": 0.09,
+    "base": null,
+    "touched": null
+  },
+  "gate": {
+    "enabled": false,
+    "floor": 150,
+    "failed": []
+  }
+}

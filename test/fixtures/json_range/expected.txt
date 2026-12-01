@@ -1,0 +1,73 @@
+{
+  "tool": "indentangle",
+  "version": "0.3.0",
+  "params": {
+    "a0": 600,
+    "p": 2
+  },
+  "against": null,
+  "range": [2, null],
+  "files": [
+    {
+      "path": "a.cpp",
+      "code_lines": 5,
+      "cells": 4,
+      "blocks_count": 2,
+      "score": 100.00,
+      "debt": 0.01,
+      "functions": 1,
+      "macro_lines": 0,
+      "base": null,
+      "blocks": [
+        {
+          "line": 2,
+          "depth": 1,
+          "length": 3,
+          "cells": 3,
+          "spans": [
+            [2, 4]
+          ],
+          "area": 3,
+          "score": 100.00,
+          "debt": 0.01,
+          "state": null,
+          "header": 1,
+          "scope": false,
+          "hash": "3955bf8134c76487",
+          "base": null
+        },
+        {
+          "line": 3,
+          "depth": 2,
+          "length": 1,
+          "cells": 1,
+          "spans": [
+            [3, 3]
+          ],
+          "area": 2,
+          "score": 100.00,
+          "debt": 0.00,
+          "state": null,
+          "header": 2,
+          "scope": false,
+          "hash": "df06c691f282c7b8",
+          "base": null
+        }
+      ],
+      "unmatched_base": []
+    }
+  ],
+  "total": {
+    "files": 1,
+    "cells": 4,
+    "score": 100.00,
+    "debt": 0.01,
+    "base": null,
+    "touched": null
+  },
+  "gate": {
+    "enabled": false,
+    "floor": 150,
+    "failed": []
+  }
+}

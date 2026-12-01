@@ -1,0 +1,11 @@
+#define RUN_BODY \
+	for(int i = 0; i < n; ++i){ \
+		if(ok(i)){ \
+			use(i); \
+			log(i); \
+		} \
+	}
+
+void run(){
+	RUN_BODY
+}

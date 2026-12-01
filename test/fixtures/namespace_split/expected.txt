@@ -1,0 +1,6 @@
+split.cpp:2:1: [indentangle] 1x24(2) a=24 s=99.84 debt=3.84
+whole.cpp:2:1: [indentangle] 1x24 a=24 s=99.84 debt=3.84
+split.cpp:3:1: [indentangle] 2x2 a=4 s=100.00 debt=0.01
+[indentangle] whole.cpp score 99.89 debt 3.89 cells 36 blocks 7 lines 26 functions 6 macro 0
+[indentangle] split.cpp score 99.89 debt 3.89 cells 36 blocks 7 lines 29 functions 6 macro 0
+[indentangle] 2 file(s), score 99.89 debt 7.79 cells 72, a0=600 p=2

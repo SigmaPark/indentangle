@@ -1,0 +1,11 @@
+src/a.cpp:2:1: [indentangle] 1x4 a=4 s=100.00 debt=0.02
+src/a.cpp:3:1: [indentangle] 2x2 a=4 s=100.00 debt=0.01
+src/sub/c.cu:2:1: [indentangle] 1x3 a=3 s=100.00 debt=0.01
+src/b.hpp:2:1: [indentangle] 1x2 a=2 s=100.00 debt=0.00
+src/sub/D.H:2:1: [indentangle] 1x2 a=2 s=100.00 debt=0.00
+src/sub/c.cu:3:1: [indentangle] 2x1 a=2 s=100.00 debt=0.00
+[indentangle] src/a.cpp score 100.00 debt 0.03 cells 6 blocks 2 lines 6 functions 1 macro 0
+[indentangle] src/b.hpp score 100.00 debt 0.00 cells 2 blocks 1 lines 4 functions 0 macro 0
+[indentangle] src/sub/D.H score 100.00 debt 0.00 cells 2 blocks 1 lines 4 functions 0 macro 0
+[indentangle] src/sub/c.cu score 100.00 debt 0.01 cells 4 blocks 2 lines 5 functions 1 macro 0
+[indentangle] 4 file(s), score 100.00 debt 0.04 cells 14, a0=600 p=2

@@ -1,0 +1,4 @@
+a.cpp:4:1: [indentangle] 1x6 a=6 s=99.99 debt=0.02 cells=2
+a.cpp:6:1: [indentangle] 2x2 a=4 s=100.00 debt=0.01 cells=2
+[indentangle] a.cpp score 99.99 debt 0.03 cells 4 blocks 3 lines 12 functions 2 macro 0
+[indentangle] 1 file(s), score 99.99 debt 0.03 cells 4, a0=600 p=2

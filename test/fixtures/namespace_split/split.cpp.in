@@ -1,0 +1,35 @@
+namespace app{
+	void f0(){
+		step();
+		step();
+	}
+
+	void f1(){
+		step();
+		step();
+	}
+
+	void f2(){
+		step();
+		step();
+	}
+}
+
+int between;
+
+namespace app{
+	void f3(){
+		step();
+		step();
+	}
+
+	void f4(){
+		step();
+		step();
+	}
+
+	void f5(){
+		step();
+		step();
+	}
+}

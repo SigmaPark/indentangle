@@ -1,0 +1,118 @@
+{
+  "tool": "indentangle",
+  "version": "0.3.0",
+  "params": {
+    "a0": 600,
+    "p": 2
+  },
+  "against": "base",
+  "range": null,
+  "files": [
+    {
+      "path": "x.cpp",
+      "code_lines": 13,
+      "cells": 11,
+      "blocks_count": 4,
+      "score": 99.99,
+      "debt": 0.10,
+      "functions": 3,
+      "macro_lines": 0,
+      "base": {
+        "code_lines": 12,
+        "cells": 10,
+        "blocks_count": 4,
+        "score": 99.99,
+        "debt": 0.10,
+        "functions": 3,
+        "macro_lines": 0
+      },
+      "blocks": [
+        {
+          "line": 3,
+          "depth": 1,
+          "length": 7,
+          "cells": 7,
+          "spans": [
+            [3, 12]
+          ],
+          "area": 7,
+          "score": 99.99,
+          "debt": 0.10,
+          "state": "same",
+          "header": 1,
+          "scope": false,
+          "hash": "a066d1db0be03c21",
+          "base": {
+            "line": 3,
+            "depth": 1,
+            "length": 7,
+            "area": 7,
+            "debt": 0.10
+          }
+        },
+        {
+          "line": 16,
+          "depth": 1,
+          "length": 2,
+          "cells": 2,
+          "spans": [
+            [16, 17]
+          ],
+          "area": 2,
+          "score": 100.00,
+          "debt": 0.00,
+          "state": "grown",
+          "header": 15,
+          "scope": false,
+          "hash": "9773aa6ad914ad37",
+          "base": {
+            "line": 16,
+            "depth": 1,
+            "length": 1,
+            "area": 1,
+            "debt": 0.00
+          }
+        }
+      ],
+      "unmatched_base": [
+        {
+          "line": 3,
+          "depth": 1,
+          "length": 7,
+          "area": 7,
+          "debt": 0.10
+        },
+        {
+          "line": 16,
+          "depth": 1,
+          "length": 1,
+          "area": 1,
+          "debt": 0.00
+        }
+      ]
+    }
+  ],
+  "total": {
+    "files": 1,
+    "cells": 11,
+    "score": 99.99,
+    "debt": 0.10,
+    "base": {
+      "cells": 10,
+      "score": 99.99,
+      "debt": 0.10
+    },
+    "touched": {
+      "count": 2,
+      "grown": 1,
+      "shrunk": 0,
+      "new": 0,
+      "same": 1
+    }
+  },
+  "gate": {
+    "enabled": false,
+    "floor": 150,
+    "failed": []
+  }
+}

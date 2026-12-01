@@ -1,0 +1,12 @@
+namespace app{
+	struct Store{
+		void put(int x);
+		auto get() const->int;
+	};
+
+	void helper(){
+		if(ready()){
+			go();
+		}
+	}
+}

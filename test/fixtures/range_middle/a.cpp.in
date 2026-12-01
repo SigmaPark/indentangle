@@ -1,0 +1,14 @@
+int head;
+
+void f(){
+	a();
+	if(x){
+		b();
+		c();
+	}
+	d();
+}
+
+void g(){
+	e();
+}

@@ -1,0 +1,213 @@
+{
+  "tool": "indentangle",
+  "version": "0.3.0",
+  "params": {
+    "a0": 600,
+    "p": 2
+  },
+  "against": "base",
+  "range": null,
+  "files": [
+    {
+      "path": "x.cpp",
+      "code_lines": 15,
+      "cells": 11,
+      "blocks_count": 5,
+      "score": 100.00,
+      "debt": 0.04,
+      "functions": 3,
+      "macro_lines": 0,
+      "base": {
+        "code_lines": 11,
+        "cells": 9,
+        "blocks_count": 3,
+        "score": 99.99,
+        "debt": 0.07,
+        "functions": 2,
+        "macro_lines": 0
+      },
+      "blocks": [
+        {
+          "line": 6,
+          "depth": 1,
+          "length": 5,
+          "cells": 5,
+          "spans": [
+            [6, 12]
+          ],
+          "area": 5,
+          "score": 99.99,
+          "debt": 0.03,
+          "state": "shrunk",
+          "header": 5,
+          "scope": false,
+          "hash": "8631731f61d48d49",
+          "base": {
+            "line": 6,
+            "depth": 1,
+            "length": 6,
+            "area": 6,
+            "debt": 0.06
+          }
+        },
+        {
+          "line": 16,
+          "depth": 1,
+          "length": 3,
+          "cells": 3,
+          "spans": [
+            [16, 18]
+          ],
+          "area": 3,
+          "score": 100.00,
+          "debt": 0.01,
+          "state": "new",
+          "header": 15,
+          "scope": false,
+          "hash": "8d21d6ff3f176601",
+          "base": null
+        },
+        {
+          "line": 9,
+          "depth": 2,
+          "length": 1,
+          "cells": 1,
+          "spans": [
+            [9, 9]
+          ],
+          "area": 2,
+          "score": 100.00,
+          "debt": 0.00,
+          "state": "shrunk",
+          "header": 8,
+          "scope": false,
+          "hash": "bb75b38c3ee39eeb",
+          "base": {
+            "line": 9,
+            "depth": 2,
+            "length": 2,
+            "area": 4,
+            "debt": 0.01
+          }
+        },
+        {
+          "line": 17,
+          "depth": 2,
+          "length": 1,
+          "cells": 1,
+          "spans": [
+            [17, 17]
+          ],
+          "area": 2,
+          "score": 100.00,
+          "debt": 0.00,
+          "state": "new",
+          "header": 16,
+          "scope": false,
+          "hash": "c786b5f13421cbf2",
+          "base": null
+        },
+        {
+          "line": 2,
+          "depth": 1,
+          "length": 1,
+          "cells": 1,
+          "spans": [
+            [2, 2]
+          ],
+          "area": 1,
+          "score": 100.00,
+          "debt": 0.00,
+          "state": "same",
+          "header": 1,
+          "scope": false,
+          "hash": "7073a716e0e4e19a",
+          "base": {
+            "line": 2,
+            "depth": 1,
+            "length": 1,
+            "area": 1,
+            "debt": 0.00
+          }
+        }
+      ],
+      "unmatched_base": [
+        {
+          "line": 2,
+          "depth": 1,
+          "length": 1,
+          "area": 1,
+          "debt": 0.00
+        },
+        {
+          "line": 6,
+          "depth": 1,
+          "length": 6,
+          "area": 6,
+          "debt": 0.06
+        },
+        {
+          "line": 9,
+          "depth": 2,
+          "length": 2,
+          "area": 4,
+          "debt": 0.01
+        }
+      ]
+    },
+    {
+      "path": "fresh.cpp",
+      "code_lines": 3,
+      "cells": 1,
+      "blocks_count": 1,
+      "score": 100.00,
+      "debt": 0.00,
+      "functions": 1,
+      "macro_lines": 0,
+      "base": null,
+      "blocks": [
+        {
+          "line": 2,
+          "depth": 1,
+          "length": 1,
+          "cells": 1,
+          "spans": [
+            [2, 2]
+          ],
+          "area": 1,
+          "score": 100.00,
+          "debt": 0.00,
+          "state": "new",
+          "header": 1,
+          "scope": false,
+          "hash": "5e023faec25462fe",
+          "base": null
+        }
+      ],
+      "unmatched_base": []
+    }
+  ],
+  "total": {
+    "files": 2,
+    "cells": 12,
+    "score": 100.00,
+    "debt": 0.05,
+    "base": {
+      "cells": 9,
+      "score": 99.99,
+      "debt": 0.07
+    },
+    "touched": {
+      "count": 6,
+      "grown": 0,
+      "shrunk": 2,
+      "new": 3,
+      "same": 1
+    }
+  },
+  "gate": {
+    "enabled": false,
+    "floor": 150,
+    "failed": []
+  }
+}

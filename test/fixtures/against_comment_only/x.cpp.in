@@ -1,0 +1,18 @@
+// helpers
+int helper(int v){
+	return v + 1; // plus one
+}
+
+
+void run(int x){
+	int y = x;
+
+	/* check the sign */
+	if(y > 0){
+
+		use(y);
+		log(y);
+	}
+
+	finish(y);
+}

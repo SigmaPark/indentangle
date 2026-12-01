@@ -1,0 +1,2 @@
+[indentangle] a.cpp score 100.00 -> 100.00 debt 0.01 -> 0.01 cells 4 -> 4 blocks 2 -> 2 lines 5 -> 5 functions 1 -> 1 macro 0 -> 0
+[indentangle] 1 file(s), score 100.00 -> 100.00 debt 0.01 -> 0.01 cells 4 -> 4, touched 0 block(s): 0 grown, 0 shrunk, 0 new, 0 same, a0=600 p=2

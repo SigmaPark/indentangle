@@ -1,0 +1,19 @@
+class Store{
+public:
+	void put(int x);
+	auto get() const->int;
+
+private:
+	int _x;
+};
+
+void Store::put(int x){
+	if(x > 0){
+		_x = x;
+		log(x);
+	}
+	auto const s = R"(
+text
+	)";
+	use(s);
+}

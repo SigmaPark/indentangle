@@ -1,0 +1,29 @@
+class Store{
+public:
+	void put(int x);
+
+public:
+	auto get() const->int;
+
+private:
+	int _x;
+};
+
+void Store::put(int x){
+
+	// a comment line inside the body
+	if(x > 0){
+		_x = x;
+// column-zero comment
+#if 1
+		log(x);
+#endif
+	}
+
+	/* a block
+	   comment */
+	auto const s = R"(
+text
+)";
+	use(s);
+}
